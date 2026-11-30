@@ -38,7 +38,7 @@ import {
 import { copyText } from "#/lib/clipboard";
 import type { AgentJob } from "#/lib/api/types";
 import { jobStatus } from "#/features/jobs/job-status";
-import { cn, formatXAF } from "#/lib/utils";
+import { cn, formatOfferPay } from "#/lib/utils";
 import { JobSummarySkeleton } from "#/components/page-skeletons";
 
 /** Shares a job link: the phone's share sheet, or a copied link. */
@@ -321,7 +321,7 @@ export const ROUND_BUTTON =
 /** Pay for agents; otherwise why the visitor sees only the summary. */
 function PayBlock({ detail }: Readonly<{ detail: JobDetailResult }>) {
   if (detail.kind === "agent") {
-    const { amount, paymentFlow, access } = detail.job;
+    const { amount, currency, paymentFlow, access } = detail.job;
     if (access === "limited") {
       return (
         <p className="flex items-center gap-2.5 rounded-2xl bg-page px-4 py-3.5 text-muted-foreground text-sm">
@@ -337,7 +337,7 @@ function PayBlock({ detail }: Readonly<{ detail: JobDetailResult }>) {
           <p className="mt-1 font-semibold text-lg">À définir</p>
         ) : (
           <p className="mt-1">
-            <span className="font-bold text-2xl tracking-tight">{formatXAF(amount)}</span>
+            <span className="font-bold text-2xl tracking-tight">{formatOfferPay(amount, currency)}</span>
             {paymentFlow && (
               <span className="ml-1.5 whitespace-nowrap text-muted-foreground text-sm">
                 {PAYMENT_FLOW_LABELS[paymentFlow]}
