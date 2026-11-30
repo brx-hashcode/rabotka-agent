@@ -30,7 +30,7 @@ export type EmploymentType =
   | "INTERIM"
   | "APPRENTISSAGE"
   | "VOLONTARIAT";
-export type PaymentFlow = "TASK" | "HOURLY" | "DAILY" | "MONTHLY";
+export type PaymentFlow = "TASK" | "HOURLY" | "DAILY" | "MONTHLY" | "YEARLY";
 
 export type JobCategory = { id: string; name: string; slug: string };
 

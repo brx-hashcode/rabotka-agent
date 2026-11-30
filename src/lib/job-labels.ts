@@ -21,6 +21,7 @@ export const PAYMENT_FLOW_LABELS: Record<PaymentFlow, string> = {
   HOURLY: "par heure",
   DAILY: "par jour",
   MONTHLY: "par mois",
+  YEARLY: "par an",
 };
 
 export function jobPlace(job: Pick<PublicJob, "city" | "countryName" | "isRemote">) {
