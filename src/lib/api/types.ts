@@ -58,6 +58,8 @@ export type AgentJob = PublicJob & {
   /** The employer's « Note complémentaire » (e.g. what to bring). */
   note?: string | null;
   amount: number | null;
+  /** Currency of `amount` (ISO code); absent on an older backend, read as XAF. */
+  currency?: string;
   paymentFlow: PaymentFlow | null;
   address: string | null;
   quantity: number;

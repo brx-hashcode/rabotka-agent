@@ -15,7 +15,7 @@ export const EMPLOYMENT_TYPE_LABELS: Record<EmploymentType, string> = {
   VOLONTARIAT: "Volontariat",
 };
 
-// Read after an amount: « 15 000 FCFA la tâche ».
+// Read after an amount: « 15 000 FCFA la tâche », « 50 $ par jour ».
 export const PAYMENT_FLOW_LABELS: Record<PaymentFlow, string> = {
   TASK: "la tâche",
   HOURLY: "par heure",

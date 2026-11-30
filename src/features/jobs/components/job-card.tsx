@@ -16,7 +16,7 @@ import {
   postedAgo,
   seatsLabel,
 } from "#/lib/job-labels";
-import { cn, formatXAF } from "#/lib/utils";
+import { cn, formatOfferPay } from "#/lib/utils";
 
 /**
  * One job, as the mockup's card. No employer anywhere — the category emoji
@@ -81,7 +81,7 @@ export function JobCard({
             <p className="min-w-0">
               {agentJob.amount !== null ? (
                 <>
-                  <span className="font-bold text-lg">{formatXAF(agentJob.amount)}</span>
+                  <span className="font-bold text-lg">{formatOfferPay(agentJob.amount, agentJob.currency)}</span>
                   {agentJob.paymentFlow && (
                     <span className="text-muted-foreground text-sm">
                       {" "}
