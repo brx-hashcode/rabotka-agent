@@ -30,7 +30,7 @@ export type EmploymentType =
   | "INTERIM"
   | "APPRENTISSAGE"
   | "VOLONTARIAT";
-export type PaymentFlow = "TASK" | "HOURLY" | "DAILY" | "MONTHLY";
+export type PaymentFlow = "TASK" | "HOURLY" | "DAILY" | "MONTHLY" | "YEARLY";
 
 export type JobCategory = { id: string; name: string; slug: string };
 
@@ -58,6 +58,8 @@ export type AgentJob = PublicJob & {
   /** The employer's « Note complémentaire » (e.g. what to bring). */
   note?: string | null;
   amount: number | null;
+  /** Currency of `amount` (ISO code); absent on an older backend, read as XAF. */
+  currency?: string;
   paymentFlow: PaymentFlow | null;
   address: string | null;
   quantity: number;
