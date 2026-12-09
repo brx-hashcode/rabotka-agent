@@ -13,6 +13,7 @@ import {
   PAYMENT_FLOW_LABELS,
   jobPlaceShort,
   jobStartShort,
+  isFull,
   postedAgo,
   seatsLabel,
 } from "#/lib/job-labels";
@@ -56,7 +57,7 @@ export function JobCard({
           <p className="mt-0.5 truncate text-muted-foreground text-[13px]">
             {job.category?.name ?? "Sans catégorie"}
             <span className="mx-1.5">•</span>
-            <span className={cn(job.seatsLeft <= 0 && "text-destructive")}>
+            <span className={cn(isFull(job.seatsLeft) && "text-destructive")}>
               {seatsLabel(job.seatsLeft)}
             </span>
           </p>

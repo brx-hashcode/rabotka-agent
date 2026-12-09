@@ -45,7 +45,8 @@ export type PublicJob = {
   countryCode: string | null;
   countryName: string | null;
   city: string | null;
-  seatsLeft: number;
+  /** Null: a business offer with no set number of posts, open until it is closed. */
+  seatsLeft: number | null;
   createdAt: string;
   category: JobCategory | null;
   /** The description's start, for the card (public list only). */
@@ -62,7 +63,8 @@ export type AgentJob = PublicJob & {
   currency?: string;
   paymentFlow: PaymentFlow | null;
   address: string | null;
-  quantity: number;
+  /** Null: the business did not set a number of posts. */
+  quantity: number | null;
   status: string;
   /** "limited": their candidates were all refused, so no address or pay. */
   access: "full" | "limited";

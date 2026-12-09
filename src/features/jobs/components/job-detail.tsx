@@ -32,6 +32,7 @@ import {
   jobPlaceShort,
   jobStart,
   jobStartShort,
+  isFull,
   postedAgo,
   seatsLabel,
 } from "#/lib/job-labels";
@@ -129,7 +130,7 @@ export function JobHeader({
             {!closed && (
               <>
                 <span className="mx-1.5">•</span>
-                <span className={cn(job.seatsLeft <= 0 && "text-destructive")}>
+                <span className={cn(isFull(job.seatsLeft) && "text-destructive")}>
                   {seatsLabel(job.seatsLeft)}
                 </span>
               </>
@@ -266,7 +267,8 @@ export function JobLoadError({ error }: Readonly<{ error: unknown }>) {
   );
 }
 
-function freeSeatsLabel(seatsLeft: number, quantity: number): string {
+function freeSeatsLabel(seatsLeft: number | null, quantity: number | null): string {
+  if (seatsLeft === null || quantity === null) return "Nombre de postes non précisé";
   const free = Math.min(Math.max(seatsLeft, 0), quantity);
   return `${free} libre${free > 1 ? "s" : ""} sur ${quantity}`;
 }
