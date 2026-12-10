@@ -52,7 +52,13 @@ export function postedAgo(createdAt: string): string {
   return `Il y a ${formatDistanceToNowStrict(new Date(createdAt), { locale: fr })}`;
 }
 
-export function seatsLabel(seatsLeft: number): string {
+/** Whether no place is left; never on an offer without a number of posts. */
+export function isFull(seatsLeft: number | null): boolean {
+  return seatsLeft !== null && seatsLeft <= 0;
+}
+
+export function seatsLabel(seatsLeft: number | null): string {
+  if (seatsLeft === null) return "Places non précisées";
   if (seatsLeft <= 0) return "Complet";
   return seatsLeft === 1 ? "1 place" : `${seatsLeft} places`;
 }
