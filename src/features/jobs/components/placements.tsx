@@ -81,7 +81,7 @@ function PlacementRow({ placement: p }: Readonly<{ placement: JobPlacement }>) {
   const phone = revealed?.phone ?? revealed?.directPhone ?? null;
 
   return (
-    <div className="flex flex-col gap-3 p-4 sm:p-5">
+    <div className="@container flex flex-col gap-3 p-4 sm:p-5">
       <div className="flex items-center gap-3">
         <Avatar className="size-11">
           {p.worker.avatarUrl && <AvatarImage src={p.worker.avatarUrl} alt={name} />}
@@ -100,7 +100,15 @@ function PlacementRow({ placement: p }: Readonly<{ placement: JobPlacement }>) {
       </div>
 
       {p.leadId && (
-        <div className="flex flex-col gap-3 rounded-2xl bg-page p-3 sm:ml-14 sm:flex-row sm:items-center">
+        <div
+          className={cn(
+            "flex flex-col gap-3 rounded-2xl bg-page p-3 @sm:ml-14",
+            // Sized on the card (@sm), not the window: this column is narrow on
+            // desktop too. Once shown, the number keeps its own line — beside
+            // the two buttons it was cut to "+…".
+            !revealed && "@sm:flex-row @sm:items-center",
+          )}
+        >
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <span
               className={cn(
@@ -115,7 +123,7 @@ function PlacementRow({ placement: p }: Readonly<{ placement: JobPlacement }>) {
                 <>
                   <p className="text-muted-foreground text-xs">Numéro de {p.worker.firstName}</p>
                   <div className="flex items-center gap-1">
-                    <p className="truncate font-semibold tabular-nums tracking-wide">
+                    <p className="whitespace-nowrap font-semibold tabular-nums tracking-wide">
                       {phone ?? "Non renseigné"}
                     </p>
                     {phone && <CopyButton value={phone} />}
@@ -132,7 +140,7 @@ function PlacementRow({ placement: p }: Readonly<{ placement: JobPlacement }>) {
 
           {revealed ? (
             phone && (
-              <div className="grid grid-cols-2 gap-2 sm:flex">
+              <div className="grid grid-cols-2 gap-2">
                 <Button className="rounded-full bg-ink text-white hover:bg-ink/90" render={<a href={`tel:${phone}`} />}>
                   <IconPhoneCall />
                   Appeler
