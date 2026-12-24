@@ -153,7 +153,7 @@ export function Step2OtpForm({
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
-        Code envoyé à <span className="font-medium text-foreground">{email}</span>
+        Adresse saisie : <span className="font-medium text-foreground">{email}</span>
       </p>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">

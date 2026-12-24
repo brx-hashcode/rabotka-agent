@@ -72,7 +72,7 @@ export function SignInFlow({
     setError(null);
     try {
       await resendOtp.mutateAsync(email);
-      toast.success("Nouveau code envoyé");
+      toast.success("Demande de nouveau code envoyée");
     } catch (err) {
       toast.error(friendlyError(err, "Impossible de renvoyer le code."));
     }
@@ -106,7 +106,7 @@ export function SignInFlow({
           </h2>
           <p className="text-muted-foreground text-sm">
             {email
-              ? "Nous vous avons envoyé un code à 6 chiffres par email."
+              ? "Si cette adresse est celle d'un compte agent actif, vous allez recevoir un code à 6 chiffres par email."
               : "Recevez un code de connexion sur votre email professionnel."}
           </p>
         </div>
